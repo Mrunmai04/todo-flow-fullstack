@@ -1,0 +1,66 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Todo App</title>
+    <link rel="stylesheet" href="style.css" />
+  </head>
+  <body>
+    <main class="app">
+      <!-- Header: title + dark mode toggle -->
+      <header class="app__header">
+        <div>
+          <h1 class="app__title">My Todos</h1>
+          <p class="app__subtitle">Stay focused. One task at a time.</p>
+        </div>
+        <button
+          id="theme-toggle"
+          class="theme-toggle"
+          type="button"
+          aria-label="Toggle dark mode"
+          title="Toggle dark mode"
+        >
+          <span class="theme-toggle__icon" aria-hidden="true">🌙</span>
+        </button>
+      </header>
+
+      <!-- Add new todo -->
+      <form id="todo-form" class="todo-form" autocomplete="off">
+        <input
+          id="todo-input"
+          class="todo-form__input"
+          type="text"
+          placeholder="What needs to be done?"
+          maxlength="200"
+          required
+        />
+        <button class="todo-form__btn" type="submit">Add</button>
+      </form>
+
+      <!-- Progress bar -->
+      <section class="progress" aria-label="Completion progress">
+        <div class="progress__meta">
+          <span id="progress-label">0 of 0 completed</span>
+          <span id="progress-percent">0%</span>
+        </div>
+        <div class="progress__track">
+          <div id="progress-fill" class="progress__fill" style="width: 0%"></div>
+        </div>
+      </section>
+
+      <!-- Status / error banner -->
+      <div id="status" class="status" role="status" aria-live="polite"></div>
+
+      <!-- Todo list -->
+      <ul id="todo-list" class="todo-list"></ul>
+
+      <!-- Empty state -->
+      <div id="empty-state" class="empty-state" hidden>
+        <p>No todos yet. Add your first task above.</p>
+      </div>
+    </main>
+
+    <script src="script.js"></script>
+  </body>
+</html>
